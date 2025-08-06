@@ -1,0 +1,11 @@
+<form (ngSubmit)="onSubmit()" #clienteForm="ngForm">
+  <input type="text" name="nome" [(ngModel)]="cliente.nome" placeholder="Nome" required />
+  <input type="text" name="cognome" [(ngModel)]="cliente.cognome" placeholder="Cognome" required />
+  <input type="email" name="email" [(ngModel)]="cliente.email" placeholder="Email" required />
+  <select name="statoOnboarding" [(ngModel)]="cliente.statoOnboarding" required>
+    <option value="IN_CORSO">In Corso</option>
+    <option value="COMPLETATO">Completato</option>
+    <option value="BLOCCATO">Bloccato</option>
+  </select>
+  <button type="submit">Salva</button>
+</form>
