@@ -1,11 +1,27 @@
-<form (ngSubmit)="onSubmit()" #clienteForm="ngForm">
-  <input type="text" name="nome" [(ngModel)]="cliente.nome" placeholder="Nome" required />
-  <input type="text" name="cognome" [(ngModel)]="cliente.cognome" placeholder="Cognome" required />
-  <input type="email" name="email" [(ngModel)]="cliente.email" placeholder="Email" required />
-  <select name="statoOnboarding" [(ngModel)]="cliente.statoOnboarding" required>
-    <option value="IN_CORSO">In Corso</option>
-    <option value="COMPLETATO">Completato</option>
-    <option value="BLOCCATO">Bloccato</option>
-  </select>
-  <button type="submit">Salva</button>
-</form>
+<div class="container-md form-group">
+  <form (ngSubmit)="onSubmit()" #clienteForm="ngForm">
+      <div class="form-group">
+        <label for="name">Nome</label>
+        <input type="text" name="nome" class="form-control" [(ngModel)]="cliente.nome" placeholder="Nome" required>
+      </div>
+      <div class="form-group">
+        <label for="cognome">Cognome</label>
+        <input type="text" name="cognome" class="form-control" [(ngModel)]="cliente.cognome" placeholder="Cognome" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" name="email" class="form-control" [(ngModel)]="cliente.email" placeholder="Email" required>
+      </div>
+      <div class="form-group mt-4">
+        <select class="form-control" name="statoOnboarding" [(ngModel)]="cliente.statoOnboarding" required>
+          <option class="red" value="Stato">Stato*</option>
+          <option value="IN_CORSO">In Corso</option>
+          <option value="COMPLETATO">Completato</option>
+          <option value="BLOCCATO">Bloccato</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <button class="btn btn-primary mt-4" type="submit">Salva</button>
+      </div>
+  </form>
+</div>

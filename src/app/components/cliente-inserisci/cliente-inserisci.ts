@@ -6,6 +6,7 @@ import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-cliente-inserisci',
+  //standalone: true,
   imports: [CommonModule,FormsModule],
   templateUrl: './cliente-inserisci.html',
   styleUrl: './cliente-inserisci.css'
