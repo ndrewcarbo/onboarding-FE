@@ -13,6 +13,10 @@
                 <td>{{p.cognome}}</td>
                 <td>{{p.email}}</td>
                 <td>{{p.statoOnboarding}}</td>
+                <td>
+                    <button class="btn btn-danger" (click)="deleteCliente(p._id!)">Elimina</button> 
+                    <button class="btn btn-warning ms-1" (click)="updateCliente(p)">Modifica</button>
+                </td>
                 <!--<td>{{p.nasc}}</td>-->
             </tr>
         </tbody>
