@@ -53,6 +53,6 @@ export class ClienteLista {
 }
 
   updateCliente(cliente: Cliente) {
-    this.router.navigate(['modifica-cliente', cliente.email]); 
+    this.router.navigate(['modifica-cliente', cliente.id]); 
   }
 }

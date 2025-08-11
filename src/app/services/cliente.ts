@@ -27,10 +27,14 @@ export class ClienteService {
   }
 
   updateCliente(cliente: Cliente): Observable<Cliente> {
-  return this.http.put<Cliente>(`${this.apiUrl}/update`, cliente);
+  return this.http.put<Cliente>(`${this.apiUrl}/${cliente.id}`, cliente);
   }
 
   deleteCliente(id: string): Observable<any> {
   return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+
+  getClienteById(id: string): Observable<Cliente> {
+  return this.http.get<Cliente>(`${this.apiUrl}/${id}`);
   }
 }

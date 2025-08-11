@@ -3,6 +3,7 @@ import { ClienteService } from '../../services/cliente';
 import { Cliente } from '../../services/cliente';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-cliente-inserisci',
@@ -20,7 +21,7 @@ export class ClienteInserisci {
     };
     
 
-    constructor(private clienteService: ClienteService) {}
+    constructor(private clienteService: ClienteService, private router: Router) {}
 
 
     onSubmit(): void {
@@ -28,6 +29,7 @@ export class ClienteInserisci {
       next: (res) => {
         alert('Cliente salvato');
         this.cliente = { nome: '', cognome: '', email: '', statoOnboarding: 'IN_CORSO' };
+        this.router.navigate(['clienti']);
       },
       error: (err) => {
         console.error(err);
