@@ -1,0 +1,20 @@
+<div class="container-md">
+    <table class="table table-striped">
+        <thead>
+            <th>Nome</th>
+            <th>Cognome</th>
+            <th>Email</th>
+            <th>Stato</th>
+            <!--<th>Data di Nascita</th>-->
+        </thead>
+        <tbody>
+            <tr *ngFor="let p of elenco">
+                <td>{{p.nome}}</td>
+                <td>{{p.cognome}}</td>
+                <td>{{p.email}}</td>
+                <td>{{p.statoOnboarding}}</td>
+                <!--<td>{{p.nasc}}</td>-->
+            </tr>
+        </tbody>
+    </table>   
+</div>
