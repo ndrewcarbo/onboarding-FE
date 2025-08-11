@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
 export interface Cliente {
-  _id?:string;
+  id?:string;
   nome: string;
   cognome: string;
   email: string;

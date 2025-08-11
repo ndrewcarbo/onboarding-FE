@@ -12,7 +12,6 @@ import { Router, RouterModule } from '@angular/router';
 })
 export class ClienteLista {
   elenco: Cliente[] = new Array();
-c: any;
 
   constructor(private service: ClienteService, private router: Router){}
 
@@ -33,6 +32,7 @@ c: any;
   this.service.getClienti().subscribe({
     next: (clienti) => {
       this.elenco = clienti;
+      console.log('Clienti ricevuti:', clienti);
       console.log('Lista clienti aggiornata:', this.elenco);
     },
     error: (err) => console.error('Errore nel caricamento clienti:', err)
@@ -44,7 +44,6 @@ c: any;
   this.service.deleteCliente(id).subscribe({
     next: () => {
       console.log('Cliente eliminato:', id);
-      this.elenco = this.elenco.filter(c => c._id !== id);
     },
     error: (err) => {
       console.error('Errore nella cancellazione:', err);
