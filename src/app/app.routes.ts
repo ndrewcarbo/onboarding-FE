@@ -4,7 +4,8 @@ import { ClienteLista } from './components/cliente-lista/cliente-lista';
 import { ModificaCliente } from './components/modifica-cliente/modifica-cliente';
 
 export const routes: Routes = [
-    {path: "clienti/inserisci", component: ClienteInserisci},
+    {path: "", redirectTo: "clienti", pathMatch:'full'},
     {path: "clienti", component: ClienteLista},
+    {path: "clienti/inserisci", component: ClienteInserisci},
     {path: "modifica-cliente/:id", component: ModificaCliente}
 ];

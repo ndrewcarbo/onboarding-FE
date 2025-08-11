@@ -16,14 +16,6 @@ export class ClienteLista {
   constructor(private service: ClienteService, private router: Router){}
 
   ngOnInit(){
-    // this.service.getClienti().subscribe({
-    //   next: (clienti) => {
-    //     this.elenco = clienti;
-    //   },
-    //   error: (err) => {
-    //     console.log('Errore:', err);
-    //   }
-    // });
 
     this.caricamentoClienti();
   }
@@ -44,6 +36,7 @@ export class ClienteLista {
   this.service.deleteCliente(id).subscribe({
     next: () => {
       console.log('Cliente eliminato:', id);
+      this.caricamentoClienti();
     },
     error: (err) => {
       console.error('Errore nella cancellazione:', err);
