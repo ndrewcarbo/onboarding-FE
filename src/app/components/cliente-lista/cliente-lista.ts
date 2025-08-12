@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { Cliente } from '../../services/cliente';
 import { ClienteService } from '../../services/cliente';
 import { Router, RouterModule } from '@angular/router';
+import { Auth } from '../../services/auth';
 
 @Component({
   selector: 'app-cliente-lista',
@@ -13,7 +14,7 @@ import { Router, RouterModule } from '@angular/router';
 export class ClienteLista {
   elenco: Cliente[] = new Array();
 
-  constructor(private service: ClienteService, private router: Router){}
+  constructor(private service: ClienteService, private router: Router,private auth: Auth){}
 
   ngOnInit(){
 
@@ -47,5 +48,10 @@ export class ClienteLista {
 
   updateCliente(cliente: Cliente) {
     this.router.navigate(['modifica-cliente', cliente.id]); 
+  }
+
+  onLogOut() {
+    this.auth.logout()
+    this.router.navigate(['/login']);
   }
 }
